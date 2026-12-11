@@ -1,12 +1,12 @@
 const pairs = {
-"Ання": "Конох",
-"Марго": "Юля",
-"Юля": "Андреїч",
-"Андреїч": "Михайло",
-"Конох": "Тая",
-"Михайло": "Хороший",
-"Хороший": "Марго",
-"Тая": "Ання"
+"Ання": "Марго",
+"Марго": "Андреїч",
+"Юля": "Тая",
+"Андреїч": "Хороший",
+"Конох": "Михайло",
+"Михайло": "Ання",
+"Хороший": "Юля",
+"Тая": "Конох"
 };
 
 const form = document.getElementById("santa-form");
@@ -15,7 +15,9 @@ const drawButton = document.getElementById("draw");
 const result = document.getElementById("result");
 const greeting = document.getElementById("greeting");
 const recipient = document.getElementById("recipient");
-const storageKey = "secret-santa-simple-person";
+// Нова версія входів: попередній вибір більше не відновлюється.
+const storageKey = "secret-santa-person-v2";
+const legacyStorageKey = "secret-santa-simple-person";
 
 let selectedPerson = null;
 
@@ -57,6 +59,7 @@ form.addEventListener("submit", function (event) {
 });
 
 try {
+    localStorage.removeItem(legacyStorageKey);
     const savedPerson = localStorage.getItem(storageKey);
 
     if (Object.hasOwn(pairs, savedPerson)) {
