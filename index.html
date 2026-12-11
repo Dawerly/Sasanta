@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#17271c">
+
+    <title>Таємний Санта</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <main class="card">
+        <div class="gift" aria-hidden="true">🎁</div>
+
+        <h1>Таємний Санта</h1>
+        <p>Вибери себе та тдізнайся кому ти будеш дарувати подарунок</p>
+
+        <form id="santa-form">
+            <fieldset>
+                <h2>Хто ти?</h2>
+
+                <div class="people">
+                    <button class="person" type="button" aria-pressed="false">
+                        Ання
+                    </button>
+
+                    <button class="person" type="button" aria-pressed="false">
+                        Марго
+                    </button>
+
+                    <button class="person" type="button" aria-pressed="false">
+                        Юля
+                    </button>
+
+                    <button class="person" type="button" aria-pressed="false">
+                        Андреїч
+                    </button>
+
+                    <button class="person" type="button" aria-pressed="false">
+                        Конох
+                    </button>
+
+                    <button class="person" type="button" aria-pressed="false">
+                        Михайло
+                    </button>
+
+                    <button class="person" type="button" aria-pressed="false">
+                        Хороший
+                    </button>
+
+                    <button class="person" type="button" aria-pressed="false">
+                        Тая
+                    </button>
+                </div>
+            </fieldset>
+            <button id="draw" type="submit" disabled>
+                Дізнатися, кому дарувати
+            </button>
+        </form>
+
+        <section id="result" aria-live="polite" hidden>
+            <p id="greeting"></p>
+            <h2 id="recipient"></h2>
+
+            <p>Нікому не розповідай та не показуй результат, це секрет.</p>
+
+        </section>
+
+        <p class="note">
+            Обирай тільки своє ім’я.
+        </p>
+    </main>
+</body>
+</html>
